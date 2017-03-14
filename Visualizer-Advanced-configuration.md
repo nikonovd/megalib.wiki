@@ -1,4 +1,4 @@
-# Advances configuration
+# Advanced configuration
 
 The visualizer provides different export types to visualize MegaL models. For instance, there exist graphviz and yed implementations, although using the yed implementation result in an erroneous behavior as it is not yet implemented and only exists for demonstration purposes.
 
