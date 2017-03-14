@@ -43,9 +43,18 @@ For instance, use `Transformer.registerTransformer(...)` within the class initia
 The second line of the class inializer provides a file extension identified by the `custom` identifier. Currently the FileVisualizer uses this file extension factory to derive a concrete file extension while generating the output file.
 
 ## org.softlang.megalib.visualizer.transformation.GraphProcessor
+This interfaces is provided to be implemented by a custom graph processor. Its main goal is to provide a unique structure for graph transformers that adjust the graph domain model to be generalized in future releases.
+
+A concrete implementation of this interface is the [ManifestationDetacher](https://github.com/nikonovd/megalib/blob/master/visualizer/src/org/softlang/megalib/visualizer/transformation/ManifestationDetacher.java) that checks every node for a `manifestsAs` relation and merges the manifestation node with its parent.
 
 ## org.softlang.megalib.visualizer.models.configuration.ConfigurationBuilder
+It provides an interfaces to be implemented by specific configuration builders, e.g. [DOTConfigurationBuilder](https://github.com/nikonovd/megalib/blob/master/visualizer/src/org/softlang/megalib/visualizer/transformation/dot/DOTConfigurationBuilder.java). The interface is to be used to create a unique structure throughout the whole project for later generalization process.
 
 ## org.softlang.megalib.visualizer.models.configuration.TransformerConfiguration
+This class provides a key-value configuration class. One can specify a key and the instance will automatically index the sub-key-value pairs and provide methods that allow to store specific configuration properties for certain keys.
 
 ## org.softlang.megalib.visualizer.Visualizer
+This interface is to be implemented by every concrete Visualizer implementation, e.g. [StringVisualizer](https://github.com/nikonovd/megalib/blob/master/visualizer/src/org/softlang/megalib/visualizer/StringVisualizer.java) or [FileVisualizer](https://github.com/nikonovd/megalib/blob/master/visualizer/src/org/softlang/megalib/visualizer/FileVisualizer.java). Currently the binary uses the the FileVisualizer that delegates the transformation process to the StringVisualizer. 
+
+The StringVisualizer determines a concrete Transformer implementation by using the `Transformer.getInstance(options)` method and transforming the graph model to a string representation.
+The FileVisualizer takes the result and writes it into a File on the machine's file system.
