@@ -41,4 +41,4 @@ By this structure, one is able to define a default style sheet for a concrete su
 
 The default style sheet for graphviz is ```color=black``` and ```shape=oval```
 
-An example configuration file is to be looked up [here](https://github.com/nikonovd/megalib/blob/master/visualizer/graphviz.properties)
+An example configuration file is to be looked up [here](https://github.com/nikonovd/megalib/blob/master/visualizer/graphviz.properties).
