@@ -1,1 +1,0 @@
-This wiki provides information regarding the visualizer project.
