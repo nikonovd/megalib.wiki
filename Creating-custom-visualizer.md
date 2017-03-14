@@ -41,3 +41,11 @@ The example above demonstrates a simple implementation extending the Transformer
 
 For instance, use `Transformer.registerTransformer(...)` within the class initializer to register the concrete implementation to the factory.
 The second line of the class inializer provides a file extension identified by the `custom` identifier. Currently the FileVisualizer uses this file extension factory to derive a concrete file extension while generating the output file.
+
+## org.softlang.megalib.visualizer.transformation.GraphProcessor
+
+## org.softlang.megalib.visualizer.models.configuration.ConfigurationBuilder
+
+## org.softlang.megalib.visualizer.models.configuration.TransformerConfiguration
+
+## org.softlang.megalib.visualizer.Visualizer
