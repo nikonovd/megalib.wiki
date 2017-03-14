@@ -19,7 +19,7 @@ public class CustomTransformer extends Transformer<String> {
     
     static {
         Transformer.registerTransformer("custom", (VisualizerOptions options) -> new CustomTransformer(options));
-        FileExtensionFactory.registerFileExtension("graphviz", "dot");
+        FileExtensionFactory.registerFileExtension("custom", "custom");
     }
 
     // properties
@@ -34,7 +34,10 @@ public class CustomTransformer extends Transformer<String> {
     }
 
     // custom methods
-
 }
-
 ```
+
+The example above demonstrates a simple implementation extending the Transformer class. The static initializer registers the concrete implementation using the `custom` identifier. The transformer factory will be provided using this identifier in the later process. It is also used as the type parameter in the binary command.
+
+For instance, use `Transformer.registerTransformer(...)` within the class initializer to register the concrete implementation to the factory.
+The second line of the class inializer provides a file extension identified by the `custom` identifier. Currently the FileVisualizer uses this file extension factory to derive a concrete file extension while generating the output file.
