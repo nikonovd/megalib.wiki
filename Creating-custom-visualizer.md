@@ -10,7 +10,7 @@ This is the main base class to be extended. To create a custom visualizer adapte
 Afterwards the new transformer has to be registered to the dispatcher to be provided to the outside. This is achieved using a static class initializer within the concrete implementation (see the example below). It is strictly obliged to extend the Transformer base class, otherwise the dispatcher won't be able to register its factory, because the current implementation uses class loading techniques to scan for subclasses of Transformer.
 
 The following example provides a simple demonstration of the registration:
-```java
+```Java
 package your.package;
 
 import ...
@@ -22,9 +22,9 @@ public class CustomTransformer extends Transformer<String> {
         FileExtensionFactory.registerFileExtension("graphviz", "dot");
     }
 
-	// properties
+    // properties
 
-    public DOTTransformer(VisualizerOptions options) {
+    public CustomTransformer(VisualizerOptions options) {
         super(options);
     }
 
