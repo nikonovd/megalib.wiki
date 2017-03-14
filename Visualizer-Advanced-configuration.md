@@ -35,4 +35,8 @@ In this example, if a MegaL model defines an Artifact named ?aNode, its hierarch
 
 This lookup is executed for every Node within the resulting graph.
 
-**Note:** Function defintions and their corresponding applications are of type ```FunctionDefinition``` and ```FunctionApplication```
+**Note:** Function defintions and their corresponding applications are of type ```FunctionDefinition``` and ```FunctionApplication```.
+
+By this structure, one is able to define a default style sheet for a concrete supertype and be more specific in the subtype tree.
+
+The default style sheet for graphviz is ```color=black``` and ```shape=oval```
